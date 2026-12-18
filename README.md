@@ -74,7 +74,7 @@ and replace its `packages:` and `external_components:` blocks with:
 packages:
   vanmoof:
     url: https://github.com/strehlma/esphome-moof-monitor
-    ref: v1.11.0          # pin a release; change it to update
+    ref: v1.11.1          # pin a release; change it to update
     files:
       - path: vanmoof/bike.yaml
         vars:
@@ -86,7 +86,7 @@ packages:
       # one more entry like the above per additional bike
 
 external_components:
-  - source: github://strehlma/esphome-moof-monitor@v1.11.0
+  - source: github://strehlma/esphome-moof-monitor@v1.11.1
     components: [vanmoof_ble]
 ```
 

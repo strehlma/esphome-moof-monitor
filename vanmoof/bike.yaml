@@ -16,7 +16,7 @@
 # monitor), named bike_name, with the entities Battery, Distance, Lock State,
 # In Range, Charging, Module Battery, Alarm, Alarm Setting, Module State,
 # Error Code, Signal Strength, Firmware and Frame Number. The component version
-# appears in the monitor's device info as firmware "1.11.0 (ESPHome x.y.z)".
+# appears in the monitor's device info as firmware "1.11.1 (ESPHome x.y.z)".
 # Signal Strength comes from advertisements; the S3 keeps advertising while connected.
 
 esphome:
@@ -25,7 +25,7 @@ esphome:
   # at compile time).
   project:
     name: "vanmoof_monitor.esp32"
-    version: "1.11.0"
+    version: "1.11.1"
   devices:
     - id: ${bike_id}_device
       name: "${bike_name}"
