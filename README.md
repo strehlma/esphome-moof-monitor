@@ -181,6 +181,12 @@ or copy the file to `/config/blueprints/automation/vanmoof_monitor/`.
   bike. `keep_connected: true` (set in `vanmoof/bike.yaml`) keeps the link open
   between readings, so this happens only rarely.
 
+## Updates
+
+Every release is listed under [Releases](https://github.com/strehlma/esphome-moof-monitor/releases),
+and [CHANGELOG.md](CHANGELOG.md) says what changed. To update, change both `ref`
+values from step 2 to the new release and install the firmware again.
+
 ## Credits
 
 The protocol knowledge (UUIDs, login sequence, data formats) comes from these
