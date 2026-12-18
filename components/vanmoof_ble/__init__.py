@@ -8,7 +8,7 @@ from esphome.const import CONF_ESPHOME, CONF_ID, CONF_NAME, CONF_PROJECT, CONF_V
 # Component version. The C++ code gets it as a define. vanmoof/bike.yaml repeats
 # it as esphome.project.version (a component cannot set the project itself);
 # _final_validate stops the build if the two differ.
-COMPONENT_VERSION = "1.11.0"
+COMPONENT_VERSION = "1.11.1"
 PROJECT_NAME = "vanmoof_monitor.esp32"
 
 DEPENDENCIES = ["ble_client"]

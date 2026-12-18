@@ -1,0 +1,62 @@
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  consistency-and-privacy:
+    name: Version and privacy check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python .github/scripts/check_release.py
+
+  build:
+    name: Build firmware (ESPHome ${{ matrix.esphome }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # Oldest supported release (ESP-IDF 5) and the newest one.
+        esphome: ["2026.11.3", "latest"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install ESPHome
+        run: |
+          if [ "${{ matrix.esphome }}" = "latest" ]; then
+            pip install esphome
+          else
+            pip install "esphome==${{ matrix.esphome }}"
+          fi
+          esphome version
+      - name: Create dummy secrets
+        run: |
+          cat > secrets.yaml <<'YAML'
+          bike1_mac: "AA:BB:CC:DD:EE:FF"
+          bike1_encryption_key: "00112233445566778899aabbccddeeff"
+          bike1_key_id: 1
+          bike2_mac: "AA:BB:CC:DD:EE:FF"
+          bike2_encryption_key: "00112233445566778899aabbccddeeff"
+          bike2_key_id: 1
+          api_encryption_key: "MDAxMTIyMzM0NDU1NjY3Nzg4OTlhYWJiY2NkZGVlZmY="
+          ota_password: "ci-dummy"
+          wifi_ssid: "ci-dummy"
+          wifi_password: "ci-dummy-password"
+          fallback_ap_password: "ci-dummy-password"
+          YAML
+      - name: Validate configuration
+        run: esphome config vanmoof-monitor.yaml > /dev/null
+      - name: Compile
+        run: esphome compile vanmoof-monitor.yaml

@@ -74,7 +74,7 @@ and replace its `packages:` and `external_components:` blocks with:
 packages:
   vanmoof:
     url: https://github.com/strehlma/esphome-moof-monitor
-    ref: v1.11.0          # pin a release; change it to update
+    ref: v1.11.1          # pin a release; change it to update
     files:
       - path: vanmoof/bike.yaml
         vars:
@@ -86,7 +86,7 @@ packages:
       # one more entry like the above per additional bike
 
 external_components:
-  - source: github://strehlma/esphome-moof-monitor@v1.11.0
+  - source: github://strehlma/esphome-moof-monitor@v1.11.1
     components: [vanmoof_ble]
 ```
 
@@ -180,6 +180,12 @@ or copy the file to `/config/blueprints/automation/vanmoof_monitor/`.
 - **Bike plays a sound when the monitor connects:** a new connection can wake the
   bike. `keep_connected: true` (set in `vanmoof/bike.yaml`) keeps the link open
   between readings, so this happens only rarely.
+
+## Updates
+
+Every release is listed under [Releases](https://github.com/strehlma/esphome-moof-monitor/releases),
+and [CHANGELOG.md](CHANGELOG.md) says what changed. To update, change both `ref`
+values from step 2 to the new release and install the firmware again.
 
 ## Credits
 

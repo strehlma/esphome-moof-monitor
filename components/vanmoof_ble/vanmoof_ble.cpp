@@ -3,7 +3,7 @@
 #include "esphome/core/hal.h"
 #include "esphome/core/helpers.h"
 #include "esphome/core/log.h"
-#include "mbedtls/aes.h"
+#include "aes/esp_aes.h"  // ESP-IDF AES driver; mbedtls/aes.h is gone in ESP-IDF 6 (mbedTLS 4)
 #include "sdkconfig.h"
 
 #include <esp_gattc_api.h>
@@ -1142,21 +1142,21 @@ bool VanMoofBLE::decrypt_(const uint8_t *data, uint16_t len, std::vector<uint8_t
   if (!this->key_valid_ || len == 0 || len % 16 != 0) {
     return false;
   }
-  mbedtls_aes_context aes;
-  mbedtls_aes_init(&aes);
-  if (mbedtls_aes_setkey_dec(&aes, this->key_bytes_.data(), 128) != 0) {
-    mbedtls_aes_free(&aes);
+  esp_aes_context aes;
+  esp_aes_init(&aes);
+  if (esp_aes_setkey(&aes, this->key_bytes_.data(), 128) != 0) {
+    esp_aes_free(&aes);
     return false;
   }
   out.assign(len, 0);
   for (uint16_t i = 0; i < len; i += 16) {
-    if (mbedtls_aes_crypt_ecb(&aes, MBEDTLS_AES_DECRYPT, data + i, out.data() + i) != 0) {
-      mbedtls_aes_free(&aes);
+    if (esp_aes_crypt_ecb(&aes, ESP_AES_DECRYPT, data + i, out.data() + i) != 0) {
+      esp_aes_free(&aes);
       out.clear();
       return false;
     }
   }
-  mbedtls_aes_free(&aes);
+  esp_aes_free(&aes);
   return true;
 }
 
@@ -1164,11 +1164,11 @@ bool VanMoofBLE::encrypt_block_(const uint8_t *in, uint8_t *out) {
   if (!this->key_valid_) {
     return false;
   }
-  mbedtls_aes_context aes;
-  mbedtls_aes_init(&aes);
-  bool ok = mbedtls_aes_setkey_enc(&aes, this->key_bytes_.data(), 128) == 0 &&
-            mbedtls_aes_crypt_ecb(&aes, MBEDTLS_AES_ENCRYPT, in, out) == 0;
-  mbedtls_aes_free(&aes);
+  esp_aes_context aes;
+  esp_aes_init(&aes);
+  bool ok = esp_aes_setkey(&aes, this->key_bytes_.data(), 128) == 0 &&
+            esp_aes_crypt_ecb(&aes, ESP_AES_ENCRYPT, in, out) == 0;
+  esp_aes_free(&aes);
   return ok;
 }
 
